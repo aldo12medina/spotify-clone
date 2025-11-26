@@ -1,0 +1,71 @@
+/* Contenedor que centra el formulario en toda la pantalla,
+   además de poner un fondo con un degradado verde y negro */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #1db954, #191414);
+}
+
+/* Cuadro donde va el formulario; lleva un fondo oscuro,
+   bordes redondeados y espacio interno para que no se vea pegado */
+.login-form {
+  background: rgba(0, 0, 0, 0.8);
+  padding: 40px;
+  border-radius: 10px;
+  width: 400px;
+  text-align: center;
+}
+
+/* Título del formulario */
+.login-form h2 {
+  margin-bottom: 30px;
+  color: #1db954; /* Color verde estilo Spotify */
+}
+
+/* Espacio entre los campos del formulario */
+.form-group {
+  margin-bottom: 20px;
+}
+
+/* Estilo de los inputs: redondeados, fondo oscuro y texto blanco */
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #282828;
+  color: white;
+  font-size: 14px;
+}
+
+/* Botón principal del formulario */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #1db954; /* Verde llamativo */
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;       /* Para indicar que es clickeable */
+  transition: background 0.3s; /* Animación suave al pasar el mouse */
+}
+
+/* Cambia el color del botón cuando el usuario pasa el cursor */
+.login-btn:hover {
+  background: #1ed760;
+}
+
+/* Separación arriba del texto que aparece debajo del botón */
+.login-form p {
+  margin-top: 20px;
+}
+
+/* Estilo para el enlace que lleva al registro o login */
+.login-form a {
+  color: #1db954;
+  text-decoration: none;
+}

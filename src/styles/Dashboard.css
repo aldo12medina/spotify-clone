@@ -1,0 +1,336 @@
+/* Contenedor principal del panel. Divide la pantalla en dos:
+   la barra lateral y el área donde se muestra todo lo demás */
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  background: #121212;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* Barra lateral que queda fija a la izquierda */
+.sidebar {
+  width: 250px;
+  background: #000;
+  padding: 20px;
+  border-right: 1px solid #333;
+}
+
+/* Título de la barra lateral */
+.sidebar h2 { 
+  color: #1DB954; 
+  margin-bottom: 30px; 
+}
+
+/* Textos con un gris más suave */
+.sidebar p, .sidebar li, .song-card p, td { 
+  color: #b3b3b3; 
+}
+
+/* Lista de secciones de la barra */
+.sidebar ul { 
+  list-style: none; 
+  padding: 0; 
+}
+
+/* Cada opción dentro de la barra lateral */
+.sidebar li {
+  padding: 12px 0;
+  cursor: pointer;
+  transition: .3s;
+}
+.sidebar li:hover { 
+  color: #1DB954; /* Cambia a verde cuando pasas el mouse */
+}
+
+/* Área principal donde se muestran canciones, tablas, etc. */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* Encabezado donde van botones o textos principales */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 40px;
+}
+
+/* Botones importantes del sistema: añadir canción, mover carrusel, etc. */
+.add-song-btn,
+.carousel-btn,
+.songs-table button[type="submit"] {
+  background: #1DB954;
+  color: white;
+  border: none;
+  transition: .3s;
+}
+
+/* Botón para añadir canciones */
+.add-song-btn {
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* Cambio de color cuando el usuario pasa el cursor */
+.add-song-btn:hover,
+.carousel-btn:hover,
+.songs-table button[type="submit"]:hover {
+  background: #1ed760;
+}
+
+/* Sección del carrusel de canciones */
+.carousel-section { 
+  margin-bottom: 50px; 
+}
+
+/* Encabezados del carrusel: título y botones */
+.carousel-header,
+.song-actions { 
+  display: flex; 
+  justify-content: space-between; 
+}
+
+/* Botón redondo para mover el carrusel */
+.carousel-btn {
+  width: 40px; 
+  height: 40px;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+/* Lista horizontal de tarjetas (scroll lateral) */
+.songs-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 20px 10px;
+  scroll-behavior: smooth;
+}
+
+/* Estilos del scroll del carrusel */
+.songs-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+.songs-carousel::-webkit-scrollbar-track { 
+  background: #282828; 
+}
+.songs-carousel::-webkit-scrollbar-thumb {
+  background: #1DB954; 
+  border-radius: 4px;
+}
+
+/* Tarjetas de canciones dentro del carrusel */
+.song-card {
+  background: #282828;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 200px;
+  text-align: center;
+  transition: .3s;
+}
+
+/* Cuando el usuario pasa el mouse sobre una tarjeta */
+.song-card:hover { 
+  background: #383838; 
+  transform: translateY(-5px); 
+}
+
+/* Tarjeta seleccionada */
+.song-card.active { 
+  border: 2px solid #1DB954; 
+  transform: scale(1.05); 
+}
+
+/* Imagen o portada dentro de la tarjeta */
+.song-cover {
+  width: 150px; 
+  height: 150px;
+  background: #333;
+  margin: 0 auto 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+}
+
+/* Bolitas debajo del carrusel para indicar posición */
+.carousel-indicators {
+  display: flex; 
+  justify-content: center;
+  gap: 8px;
+}
+
+.indicator {
+  width: 10px; 
+  height: 10px;
+  border-radius: 50%;
+  background: #333;
+  cursor: pointer;
+  transition: .3s;
+}
+
+/* Indicador activo del carrusel */
+.indicator.active {
+  background: #1DB954; 
+  transform: scale(1.2);
+}
+
+/* Título de la tabla */
+.songs-list h2 { 
+  font-size: 24px; 
+  margin-bottom: 20px; 
+}
+
+/* Tabla donde aparecen todas las canciones agregadas */
+.songs-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #282828;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Encabezados de la tabla */
+.songs-table th {
+  background: #1DB954;
+  color: white;
+  padding: 15px;
+}
+
+/* Celdas normales */
+.songs-table td {
+  padding: 15px;
+  border-bottom: 1px solid #333;
+}
+
+/* Botones dentro de la tabla (editar, eliminar) */
+.songs-table button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  border: none;
+}
+
+/* Botón de eliminar */
+.songs-table button:last-child {
+  background: #e74c3c;
+}
+.songs-table button:last-child:hover {
+  background: #ff6b5b;
+}
+
+/* Fondo semitransparente cuando se abre un modal */
+.modal-overlay {
+  position: fixed; 
+  inset: 0;
+  background: rgba(0,0,0,.8);
+  display: flex; 
+  justify-content: center; 
+  align-items: center;
+}
+
+/* Cuerpo principal de la ventana para registrar o editar canciones */
+.modal {
+  background: #282828;
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%; 
+  max-width: 500px;
+  max-height: 90vh; 
+  overflow-y: auto;
+}
+
+/* Campos de texto dentro del modal */
+.modal input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  background: #333;
+  border: none; 
+  border-radius: 4px;
+  color: white;
+}
+
+/* Cuadro donde se sube la imagen */
+.image-upload-label {
+  display: inline-block;
+  cursor: pointer;
+  border: 2px dashed #666;
+  border-radius: 8px;
+  width: 200px; 
+  height: 200px;
+  padding: 20px;
+  transition: border-color .3s;
+}
+
+/* Borde cambia de color al pasar el mouse */
+.image-upload-label:hover { 
+  border-color: #1DB954; 
+}
+
+/* Vista previa cuando aún no hay imagen */
+.upload-placeholder {
+  width: 100%; 
+  height: 100%;
+  display: flex; 
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+  background: #333; 
+  border-radius: 8px;
+}
+
+/* Botones del modal (guardar/cancelar) */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.modal-actions button {
+  padding: 12px 24px;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+/* Botón de cancelar */
+.modal-actions button[type="button"] {
+  background: #666;
+}
+.modal-actions button[type="button"]:hover {
+  background: #777;
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 768px) {
+  .dashboard-container { 
+    flex-direction: column; 
+  }
+  .sidebar { 
+    width: 100%; 
+    border-bottom: 1px solid #333; 
+  }
+  .song-cover { 
+    width: 120px; 
+    height: 120px; 
+  }
+  .image-upload-label { 
+    width: 150px; 
+    height: 150px; 
+  }
+  .songs-table td, 
+  .songs-table th { 
+    padding: 8px; 
+  }
+}

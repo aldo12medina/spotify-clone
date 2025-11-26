@@ -1,0 +1,65 @@
+/* Ajusto el texto para que quede centrado */
+.App {
+  text-align: center;
+}
+
+/* Tamaño del logo y evito que reaccione a clics o eventos */
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+/* Si el usuario no pidió reducir animaciones, hago que el logo gire */
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+/* Esta parte es el área principal donde se muestra el contenido */
+.App-header {
+  background-color: #282c34; /* Fondo oscuro */
+  min-height: 100vh;         /* Que ocupe toda la pantalla */
+  display: flex;             /* Para acomodar todo */
+  flex-direction: column;    /* Uno debajo del otro */
+  align-items: center;       /* Centrado horizontal */
+  justify-content: center;   /* Centrado vertical */
+  font-size: calc(10px + 2vmin); /* Tamaño de texto adaptable */
+  color: white;              /* Texto blanco */
+}
+
+/* Estilo de los enlaces dentro de la app */
+.App-link {
+  color: #61dafb;
+}
+
+/* Animación para que el logo dé vueltas */
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Quito espacios que vienen por defecto en todos los elementos */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Para que los tamaños sean más fáciles de manejar */
+}
+
+/* Estilos generales del cuerpo de la página */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente limpia */
+  background-color: #121212; /* Fondo oscuro estilo moderno */
+  color: #ffffff;            /* Texto blanco */
+}
+
+/* Contenedor general de la aplicación */
+.app {
+  height: 100vh;             /* Ocupar toda la pantalla */
+  display: flex;
+  flex-direction: column;    /* Se acomoda de arriba hacia abajo */
+}
